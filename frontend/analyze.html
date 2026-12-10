@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze | ProofCheck</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-slate-950 text-white">
+
+    <!-- Navigation -->
+    <nav class="p-6 flex justify-between items-center border-b border-slate-800">
+        <a href="index.html" class="text-2xl font-bold text-blue-400">
+            ProofCheck.
+        </a>
+
+        <a href="index.html" class="text-slate-300 hover:text-blue-400">
+            Home
+        </a>
+    </nav>
+
+    <!-- Analyze Section -->
+    <main class="max-w-3xl mx-auto px-6 py-16">
+
+        <h1 class="text-4xl font-bold text-center mb-4">
+            Analyze Suspicious Content
+        </h1>
+
+        <p class="text-slate-400 text-center mb-10">
+            Paste a suspicious message or URL to check for warning signs.
+        </p>
+
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-8">
+
+            <label class="block mb-3 font-semibold">
+                Select what you want to analyze
+            </label>
+
+            <select id="analysisType"
+                class="w-full p-3 mb-6 rounded-lg bg-slate-800 border border-slate-600 text-white">
+
+                <option value="text">Suspicious Message</option>
+                <option value="url">Website URL</option>
+
+            </select>
+
+            <label class="block mb-3 font-semibold">
+                Enter your content
+            </label>
+
+            <textarea id="userInput"
+                rows="6"
+                placeholder="Paste your suspicious message or URL here..."
+                class="w-full p-4 rounded-lg bg-slate-800 border border-slate-600 text-white outline-none focus:border-blue-500"></textarea>
+
+            <button id="analyzeButton"
+                class="w-full mt-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 font-semibold">
+
+                Analyze Now
+            </button>
+
+            <p class="text-sm text-slate-400 mt-4 text-center">
+                ProofCheck provides warning indicators, not a guarantee
+                that content is safe or unsafe.
+            </p>
+
+        </div>
+
+    </main>
+
+
+<script src="js/analyze.js"></script>
+
+
+</body>
+</html>

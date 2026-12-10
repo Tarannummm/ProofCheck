@@ -1,0 +1,78 @@
+
+/* General styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Hero background */
+.hero-section {
+    background: radial-gradient(
+        circle at top,
+        #172554,
+        #020617 70%
+    );
+}
+
+/* Navigation */
+.nav-link {
+    color: #94a3b8;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #60a5fa;
+}
+
+/* Feature cards */
+.feature-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 15px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #3b82f6;
+}
+
+/* Icons */
+.feature-icon {
+    color: #60a5fa;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+/* Process numbers */
+.step-number {
+    color: #60a5fa;
+    background: #172554;
+    border: 1px solid #3b82f6;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    font-weight: bold;
+}
+
+/* Mobile screen */
+@media (max-width: 768px) {
+    .feature-card {
+        padding: 20px;
+    }
+}

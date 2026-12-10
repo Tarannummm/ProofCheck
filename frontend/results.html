@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results | ProofCheck</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-slate-950 text-white">
+
+    <nav class="p-6 border-b border-slate-800">
+        <a href="index.html" class="text-2xl font-bold text-blue-400">
+            ProofCheck.
+        </a>
+    </nav>
+
+    <main class="max-w-3xl mx-auto px-6 py-12">
+
+        <h1 class="text-4xl font-bold text-center mb-3">
+            Analysis Results
+        </h1>
+
+        <p class="text-slate-400 text-center mb-10">
+            Here's what our analysis found.
+        </p>
+
+        <!-- Risk Score -->
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-8 text-center mb-6">
+
+            <p class="text-slate-400 mb-3">Risk Score</p>
+
+            <h2 id="riskScore" class="text-6xl font-bold text-blue-400">
+                0/100
+            </h2>
+
+            <p id="riskLevel" class="text-xl font-semibold mt-4">
+                Waiting for analysis
+            </p>
+
+        </div>
+
+        <!-- Detected Warning Signs -->
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 mb-6">
+
+            <h2 class="text-xl font-bold mb-4">
+                Detected Warning Signs
+            </h2>
+
+            <div id="warningList" class="text-slate-300">
+                Results will appear here.
+            </div>
+
+        </div>
+
+        <!-- Recommendation -->
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 mb-8">
+
+            <h2 class="text-xl font-bold mb-3">
+                Safety Recommendation
+            </h2>
+
+            <p id="recommendation" class="text-slate-300">
+                Your recommendation will appear here.
+            </p>
+
+        </div>
+
+        <div class="text-center">
+            <a href="analyze.html"
+                class="inline-block bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold">
+                Analyze Another
+            </a>
+        </div>
+
+        <p class="text-sm text-slate-500 text-center mt-8">
+            ProofCheck provides educational warning indicators.
+            It cannot guarantee whether content is safe or fraudulent.
+        </p>
+
+    </main>
+
+    <script src="js/results.js"></script>
+
+</body>
+</html>

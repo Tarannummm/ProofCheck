@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ProofCheck | Digital Media Verification Lab</title>
+
+    <meta name="description"
+          content="Investigate suspicious messages and URLs with ProofCheck.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
+</head>
+
+<body class="bg-slate-950 text-white">
+
+    <!-- Navigation Bar -->
+    <header class="border-b border-slate-800">
+        <nav class="max-w-7xl mx-auto px-6 py-5 flex
+                    justify-between items-center">
+
+            <a href="index.html" class="text-2xl font-bold">
+                Proof<span class="text-blue-400">Check.</span>
+            </a>
+
+            <button id="menuButton" class="md:hidden text-2xl">
+    ☰
+</button>
+
+<div id="navLinks" class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="analyze.html" class="nav-link">Analyze</a>
+                <a href="cases.html" class="nav-link">Sample Cases</a>
+                <a href="checklist.html" class="nav-link">Checklist</a>
+                <a href="history.html" class="nav-link">History</a>
+            </div>
+
+            <a href="analyze.html"
+               class="bg-blue-600 hover:bg-blue-700
+                      px-5 py-2.5 rounded-lg font-medium transition">
+                Get Started →
+            </a>
+
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <main>
+
+        <section class="hero-section px-6 py-24 md:py-32">
+
+            <div class="max-w-5xl mx-auto text-center">
+
+                <div class="inline-block border border-blue-500/30
+                            bg-blue-500/10 text-blue-300
+                            px-4 py-2 rounded-full text-sm mb-8">
+
+                    Your Digital Media Verification Lab
+
+                </div>
+
+                <h1 class="text-4xl md:text-6xl font-bold
+                           leading-tight mb-6">
+
+                    Think Before You
+                    <span class="text-blue-400">Trust.</span>
+
+                </h1>
+
+                <p class="text-slate-400 text-lg md:text-xl
+                          max-w-2xl mx-auto mb-10 leading-relaxed">
+
+                    Not everything you see online is what it seems.
+                    Investigate suspicious messages and URLs,
+                    identify warning signs, and make informed decisions.
+
+                </p>
+
+                <div class="flex flex-col sm:flex-row
+                            justify-center gap-4">
+
+                    <a href="analyze.html"
+                       class="bg-blue-600 hover:bg-blue-700
+                              px-8 py-4 rounded-xl font-semibold
+                              transition">
+
+                        Analyze Something →
+
+                    </a>
+
+                    <a href="#how-it-works"
+                       class="border border-slate-700
+                              hover:border-blue-400
+                              px-8 py-4 rounded-xl
+                              font-semibold transition">
+
+                        How It Works
+
+                    </a>
+
+                </div>
+
+                <p class="text-slate-500 text-sm mt-6">
+                    Learn to recognize warning signs. Stay informed.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Features Section -->
+        <section class="max-w-7xl mx-auto px-6 py-20">
+
+            <div class="text-center mb-14">
+
+                <p class="text-blue-400 font-semibold mb-3">
+                    WHAT WE OFFER
+                </p>
+
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                    Explore. Analyze. Verify.
+                </h2>
+
+                <p class="text-slate-400 max-w-xl mx-auto">
+                    Simple tools to help you examine suspicious
+                    digital content and understand potential risks.
+                </p>
+
+            </div>
+
+
+            <div class="grid md:grid-cols-3 gap-6">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">⌕</div>
+
+                    <h3 class="text-xl font-semibold mb-3">
+                        Message Analysis
+                    </h3>
+
+                    <p class="text-slate-400 leading-relaxed">
+                        Examine suspicious messages for warning signs
+                        such as urgency, unrealistic promises,
+                        and unusual requests.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">↗</div>
+
+                    <h3 class="text-xl font-semibold mb-3">
+                        URL Inspection
+                    </h3>
+
+                    <p class="text-slate-400 leading-relaxed">
+                        Examine URL patterns and domain characteristics
+                        to identify potentially suspicious links.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">✓</div>
+
+                    <h3 class="text-xl font-semibold mb-3">
+                        Risk Assessment
+                    </h3>
+
+                    <p class="text-slate-400 leading-relaxed">
+                        Understand detected indicators through
+                        transparent risk scores and practical
+                        verification recommendations.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- How It Works -->
+        <section id="how-it-works"
+                 class="bg-slate-900/70 border-y border-slate-800
+                        px-6 py-20">
+
+            <div class="max-w-7xl mx-auto">
+
+                <div class="text-center mb-14">
+
+                    <p class="text-blue-400 font-semibold mb-3">
+                        THE PROCESS
+                    </p>
+
+                    <h2 class="text-3xl md:text-4xl font-bold">
+                        How ProofCheck Works
+                    </h2>
+
+                </div>
+
+
+                <div class="grid md:grid-cols-3 gap-10">
+
+                    <div class="text-center">
+
+                        <div class="step-number">01</div>
+
+                        <h3 class="text-xl font-semibold mb-3">
+                            Submit
+                        </h3>
+
+                        <p class="text-slate-400">
+                            Enter a suspicious message or URL
+                            that you want to examine.
+                        </p>
+
+                    </div>
+
+
+                    <div class="text-center">
+
+                        <div class="step-number">02</div>
+
+                        <h3 class="text-xl font-semibold mb-3">
+                            Analyze
+                        </h3>
+
+                        <p class="text-slate-400">
+                            Our rule-based system checks for
+                            predefined warning indicators.
+                        </p>
+
+                    </div>
+
+
+                    <div class="text-center">
+
+                        <div class="step-number">03</div>
+
+                        <h3 class="text-xl font-semibold mb-3">
+                            Understand
+                        </h3>
+
+                        <p class="text-slate-400">
+                            Review the risk assessment and
+                            learn what warning signs were found.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Call to Action -->
+        <section class="px-6 py-24 text-center">
+
+            <div class="max-w-3xl mx-auto">
+
+                <h2 class="text-3xl md:text-4xl font-bold mb-5">
+                    Don't Just Scroll.
+                    <span class="text-blue-400">Question.</span>
+                </h2>
+
+                <p class="text-slate-400 mb-8">
+                    Take a moment to examine what you encounter online.
+                    A little awareness can make a big difference.
+                </p>
+
+                <a href="analyze.html"
+                   class="inline-block bg-blue-600
+                          hover:bg-blue-700 px-8 py-4
+                          rounded-xl font-semibold transition">
+
+                    Start Your Investigation →
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 px-6 py-8">
+
+        <div class="max-w-7xl mx-auto flex flex-col
+                    md:flex-row justify-between items-center gap-4">
+
+            <p class="text-slate-400">
+                © 2026 ProofCheck. Digital Media Verification Lab.
+            </p>
+
+            <p class="text-slate-500 text-sm">
+                Think critically. Verify responsibly.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
