@@ -1,9 +1,12 @@
 
-// Select the menu button and navigation links
+// Select menu elements
 const menuButton = document.getElementById("menuButton");
 const navLinks = document.getElementById("navLinks");
 
-// Show or hide the menu when clicked
-menuButton.addEventListener("click", function () {
-    navLinks.classList.toggle("hidden");
-});
+// Mobile navigation menu
+if (menuButton && navLinks) {
+    menuButton.addEventListener("click", function () {
+        navLinks.classList.toggle("hidden");
+        navLinks.classList.toggle("flex");
+    });
+}

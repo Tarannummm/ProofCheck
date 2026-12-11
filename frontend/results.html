@@ -12,6 +12,7 @@
 
 <body class="bg-slate-950 text-white">
 
+    <!-- Navigation -->
     <nav class="p-6 border-b border-slate-800">
         <a href="index.html" class="text-2xl font-bold text-blue-400">
             ProofCheck.
@@ -28,6 +29,27 @@
             Here's what our analysis found.
         </p>
 
+        <!-- Analysis Type -->
+        <div class="text-center mb-6">
+            <span class="text-slate-400">Analysis Type:</span>
+            <span id="analysisType" class="text-blue-400 font-semibold ml-2">
+                Not available
+            </span>
+        </div>
+
+        <!-- Submitted Content -->
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 mb-6">
+
+            <h2 class="text-xl font-bold mb-3">
+                Submitted Content
+            </h2>
+
+            <p id="submittedContent" class="text-slate-300 break-words">
+                No content submitted.
+            </p>
+
+        </div>
+
         <!-- Risk Score -->
         <div class="bg-slate-900 border border-slate-700 rounded-xl p-8 text-center mb-6">
 
@@ -39,6 +61,18 @@
 
             <p id="riskLevel" class="text-xl font-semibold mt-4">
                 Waiting for analysis
+            </p>
+
+            <!-- Risk Progress Bar -->
+            <div class="w-full bg-slate-700 rounded-full h-3 mt-6">
+                <div id="riskBar"
+                     class="bg-blue-500 h-3 rounded-full"
+                     style="width: 0%">
+                </div>
+            </div>
+
+            <p class="text-xs text-slate-500 mt-3">
+                Higher scores indicate more warning signs.
             </p>
 
         </div>
@@ -69,6 +103,7 @@
 
         </div>
 
+        <!-- Analyze Again Button -->
         <div class="text-center">
             <a href="analyze.html"
                 class="inline-block bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold">
@@ -76,6 +111,7 @@
             </a>
         </div>
 
+        <!-- Disclaimer -->
         <p class="text-sm text-slate-500 text-center mt-8">
             ProofCheck provides educational warning indicators.
             It cannot guarantee whether content is safe or fraudulent.

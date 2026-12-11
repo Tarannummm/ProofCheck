@@ -10,52 +10,61 @@
     <meta name="description"
           content="Investigate suspicious messages and URLs with ProofCheck.">
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- JavaScript -->
     <script src="js/main.js" defer></script>
 </head>
 
 <body class="bg-slate-950 text-white">
 
-    <!-- Navigation Bar -->
-    <header class="border-b border-slate-800">
-        <nav class="max-w-7xl mx-auto px-6 py-5 flex
-                    justify-between items-center">
+    <!-- Navigation -->
 
-            <a href="index.html" class="text-2xl font-bold">
-                Proof<span class="text-blue-400">Check.</span>
-            </a>
+<header class="border-b border-slate-800 relative">
+    <nav class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
 
-            <button id="menuButton" class="md:hidden text-2xl">
-    ☰
-</button>
+        <a href="index.html" class="text-2xl font-bold">
+            Proof<span class="text-blue-400">Check.</span>
+        </a>
 
-<div id="navLinks" class="hidden md:flex items-center gap-8">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="analyze.html" class="nav-link">Analyze</a>
-                <a href="cases.html" class="nav-link">Sample Cases</a>
-                <a href="checklist.html" class="nav-link">Checklist</a>
-                <a href="history.html" class="nav-link">History</a>
-            </div>
+        <button id="menuButton"
+                class="md:hidden text-2xl text-white"
+                type="button"
+                aria-label="Open navigation menu">
+            ☰
+        </button>
+
+        <div id="navLinks"
+             class="hidden md:flex flex-col md:flex-row items-start md:items-center gap-5 md:gap-8
+                    absolute md:static top-full left-0 w-full md:w-auto
+                    bg-slate-900 md:bg-transparent p-6 md:p-0 z-50">
+
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="analyze.html" class="nav-link">Analyze</a>
+            <a href="cases.html" class="nav-link">Sample Cases</a>
+            <a href="checklist.html" class="nav-link">Checklist</a>
+            <a href="history.html" class="nav-link">History</a>
 
             <a href="analyze.html"
-               class="bg-blue-600 hover:bg-blue-700
-                      px-5 py-2.5 rounded-lg font-medium transition">
+               class="md:hidden bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-lg font-semibold">
                 Get Started →
             </a>
+        </div>
 
-        </nav>
-    </header>
+        <a href="analyze.html"
+           class="hidden md:inline-block bg-blue-600 hover:bg-blue-700
+                  px-5 py-2.5 rounded-lg font-semibold transition">
+            Get Started →
+        </a>
+
+    </nav>
+</header>
 
 
-    <!-- Hero Section -->
+
     <main>
 
+        <!-- Hero Section -->
         <section class="hero-section px-6 py-24 md:py-32">
 
             <div class="max-w-5xl mx-auto text-center">
@@ -63,26 +72,20 @@
                 <div class="inline-block border border-blue-500/30
                             bg-blue-500/10 text-blue-300
                             px-4 py-2 rounded-full text-sm mb-8">
-
                     Your Digital Media Verification Lab
-
                 </div>
 
                 <h1 class="text-4xl md:text-6xl font-bold
                            leading-tight mb-6">
-
                     Think Before You
                     <span class="text-blue-400">Trust.</span>
-
                 </h1>
 
                 <p class="text-slate-400 text-lg md:text-xl
                           max-w-2xl mx-auto mb-10 leading-relaxed">
-
                     Not everything you see online is what it seems.
                     Investigate suspicious messages and URLs,
                     identify warning signs, and make informed decisions.
-
                 </p>
 
                 <div class="flex flex-col sm:flex-row
@@ -90,21 +93,14 @@
 
                     <a href="analyze.html"
                        class="bg-blue-600 hover:bg-blue-700
-                              px-8 py-4 rounded-xl font-semibold
-                              transition">
-
+                              px-8 py-4 rounded-xl font-semibold transition">
                         Analyze Something →
-
                     </a>
 
                     <a href="#how-it-works"
-                       class="border border-slate-700
-                              hover:border-blue-400
-                              px-8 py-4 rounded-xl
-                              font-semibold transition">
-
+                       class="border border-slate-700 hover:border-blue-400
+                              px-8 py-4 rounded-xl font-semibold transition">
                         How It Works
-
                     </a>
 
                 </div>
@@ -138,11 +134,9 @@
 
             </div>
 
-
             <div class="grid md:grid-cols-3 gap-6">
 
                 <div class="feature-card">
-
                     <div class="feature-icon">⌕</div>
 
                     <h3 class="text-xl font-semibold mb-3">
@@ -154,12 +148,9 @@
                         such as urgency, unrealistic promises,
                         and unusual requests.
                     </p>
-
                 </div>
 
-
                 <div class="feature-card">
-
                     <div class="feature-icon">↗</div>
 
                     <h3 class="text-xl font-semibold mb-3">
@@ -170,12 +161,9 @@
                         Examine URL patterns and domain characteristics
                         to identify potentially suspicious links.
                     </p>
-
                 </div>
 
-
                 <div class="feature-card">
-
                     <div class="feature-icon">✓</div>
 
                     <h3 class="text-xl font-semibold mb-3">
@@ -187,7 +175,6 @@
                         transparent risk scores and practical
                         verification recommendations.
                     </p>
-
                 </div>
 
             </div>
@@ -214,11 +201,9 @@
 
                 </div>
 
-
                 <div class="grid md:grid-cols-3 gap-10">
 
                     <div class="text-center">
-
                         <div class="step-number">01</div>
 
                         <h3 class="text-xl font-semibold mb-3">
@@ -229,12 +214,9 @@
                             Enter a suspicious message or URL
                             that you want to examine.
                         </p>
-
                     </div>
 
-
                     <div class="text-center">
-
                         <div class="step-number">02</div>
 
                         <h3 class="text-xl font-semibold mb-3">
@@ -245,12 +227,9 @@
                             Our rule-based system checks for
                             predefined warning indicators.
                         </p>
-
                     </div>
 
-
                     <div class="text-center">
-
                         <div class="step-number">03</div>
 
                         <h3 class="text-xl font-semibold mb-3">
@@ -261,7 +240,6 @@
                             Review the risk assessment and
                             learn what warning signs were found.
                         </p>
-
                     </div>
 
                 </div>
@@ -287,12 +265,9 @@
                 </p>
 
                 <a href="analyze.html"
-                   class="inline-block bg-blue-600
-                          hover:bg-blue-700 px-8 py-4
-                          rounded-xl font-semibold transition">
-
+                   class="inline-block bg-blue-600 hover:bg-blue-700
+                          px-8 py-4 rounded-xl font-semibold transition">
                     Start Your Investigation →
-
                 </a>
 
             </div>

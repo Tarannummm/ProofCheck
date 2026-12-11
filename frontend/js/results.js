@@ -6,6 +6,14 @@ const scoreDisplay = document.getElementById("riskScore");
 const levelDisplay = document.getElementById("riskLevel");
 const warningList = document.getElementById("warningList");
 const recommendation = document.getElementById("recommendation");
+const submittedContent = document.getElementById("submittedContent");
+const riskBar = document.getElementById("riskBar");
+const analysisType = document.getElementById("analysisType");
+
+// Show submitted content and analysis type
+submittedContent.textContent = input || "No content submitted.";
+
+analysisType.textContent = type === "url" ? "Website URL" : "Text Message";
 
 let score = 0;
 let warnings = [];
@@ -75,19 +83,30 @@ if (input) {
 if (input) {
     scoreDisplay.textContent = score + "/100";
 
+    // Update risk bar
+    riskBar.style.width = score + "%";
+
     if (score >= 60) {
         levelDisplay.textContent = "High Risk";
         levelDisplay.className = "text-xl font-semibold mt-4 text-red-400";
+        riskBar.className = "bg-red-500 h-3 rounded-full";
+
         recommendation.textContent =
             "Be very careful. Do not click suspicious links or share personal information.";
+
     } else if (score >= 30) {
         levelDisplay.textContent = "Medium Risk";
         levelDisplay.className = "text-xl font-semibold mt-4 text-yellow-400";
+        riskBar.className = "bg-yellow-500 h-3 rounded-full";
+
         recommendation.textContent =
             "Check the source carefully before taking any action.";
+
     } else {
         levelDisplay.textContent = "Low Risk";
         levelDisplay.className = "text-xl font-semibold mt-4 text-green-400";
+        riskBar.className = "bg-green-500 h-3 rounded-full";
+
         recommendation.textContent =
             "Few common warning signs were detected. Still verify the source independently.";
     }

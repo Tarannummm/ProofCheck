@@ -2,6 +2,8 @@
 const analysisType = document.getElementById("analysisType");
 const userInput = document.getElementById("userInput");
 const analyzeButton = document.getElementById("analyzeButton");
+const clearButton = document.getElementById("clearButton");
+const charCount = document.getElementById("charCount");
 
 // Change placeholder
 analysisType.addEventListener("change", function () {
@@ -12,7 +14,18 @@ analysisType.addEventListener("change", function () {
     }
 });
 
-// Send input to the Results page
+// Character counter
+userInput.addEventListener("input", function () {
+    charCount.textContent = userInput.value.length;
+});
+
+// Clear input
+clearButton.addEventListener("click", function () {
+    userInput.value = "";
+    charCount.textContent = "0";
+});
+
+// Analyze content
 analyzeButton.addEventListener("click", function () {
     const value = userInput.value.trim();
 
@@ -28,6 +41,7 @@ analyzeButton.addEventListener("click", function () {
             if (url.protocol !== "http:" && url.protocol !== "https:") {
                 throw new Error("Invalid URL");
             }
+
         } catch {
             alert("Please enter a valid website URL!");
             return;
