@@ -13,21 +13,32 @@
 <body class="bg-slate-950 text-white">
 
     <!-- Navigation -->
-    <nav class="p-6 border-b border-slate-800">
-        <a href="index.html" class="text-2xl font-bold text-blue-400">
-            ProofCheck.
-        </a>
+    <nav class="p-5 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-blue-400">
+                ProofCheck.
+            </a>
+
+            <a href="analyze.html" class="text-slate-300 hover:text-blue-400">
+                Analyze Again →
+            </a>
+        </div>
     </nav>
 
-    <main class="max-w-3xl mx-auto px-6 py-12">
+    <main class="max-w-4xl mx-auto px-6 py-12">
 
-        <h1 class="text-4xl font-bold text-center mb-3">
-            Analysis Results
-        </h1>
+        <!-- Page Heading -->
+        <div class="text-center mb-10">
+            <p class="text-blue-400 font-semibold mb-2">YOUR ANALYSIS REPORT</p>
 
-        <p class="text-slate-400 text-center mb-10">
-            Here's what our analysis found.
-        </p>
+            <h1 class="text-4xl font-bold mb-3">
+                Analysis Results
+            </h1>
+
+            <p class="text-slate-400">
+                Review the warning signs found in your submitted content.
+            </p>
+        </div>
 
         <!-- Analysis Type -->
         <div class="text-center mb-6">
@@ -39,21 +50,20 @@
 
         <!-- Submitted Content -->
         <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 mb-6">
-
             <h2 class="text-xl font-bold mb-3">
                 Submitted Content
             </h2>
 
-            <p id="submittedContent" class="text-slate-300 break-words">
+            <p id="submittedContent"
+               class="text-slate-300 break-words whitespace-pre-wrap">
                 No content submitted.
             </p>
-
         </div>
 
         <!-- Risk Score -->
         <div class="bg-slate-900 border border-slate-700 rounded-xl p-8 text-center mb-6">
 
-            <p class="text-slate-400 mb-3">Risk Score</p>
+            <p class="text-slate-400 mb-3">Overall Risk Score</p>
 
             <h2 id="riskScore" class="text-6xl font-bold text-blue-400">
                 0/100
@@ -63,10 +73,10 @@
                 Waiting for analysis
             </p>
 
-            <!-- Risk Progress Bar -->
+            <!-- Progress Bar -->
             <div class="w-full bg-slate-700 rounded-full h-3 mt-6">
                 <div id="riskBar"
-                     class="bg-blue-500 h-3 rounded-full"
+                     class="bg-blue-500 h-3 rounded-full transition-all duration-500"
                      style="width: 0%">
                 </div>
             </div>
@@ -74,46 +84,93 @@
             <p class="text-xs text-slate-500 mt-3">
                 Higher scores indicate more warning signs.
             </p>
-
         </div>
 
         <!-- Detected Warning Signs -->
-        <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 mb-6">
+        <div class="bg-slate-900 border border-red-900/50 rounded-xl p-6 mb-6">
 
-            <h2 class="text-xl font-bold mb-4">
-                Detected Warning Signs
-            </h2>
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-2xl">⚠️</span>
+                <h2 class="text-xl font-bold">Detected Warning Signs</h2>
+            </div>
 
-            <div id="warningList" class="text-slate-300">
+            <div id="warningList" class="text-slate-300 space-y-3">
                 Results will appear here.
             </div>
 
         </div>
 
-        <!-- Recommendation -->
-        <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 mb-8">
+        <!-- Indicators Not Detected -->
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 mb-6">
+
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-2xl">✓</span>
+                <h2 class="text-xl font-bold">Indicators Not Detected</h2>
+            </div>
+
+            <div id="safeList" class="text-slate-300 space-y-3">
+                Results will appear here.
+            </div>
+
+        </div>
+
+        <!-- Safety Recommendation -->
+        <div class="bg-blue-950/40 border border-blue-800 rounded-xl p-6 mb-6">
 
             <h2 class="text-xl font-bold mb-3">
-                Safety Recommendation
+                <span class="mr-2">🛡️</span> Safety Recommendation
             </h2>
 
-            <p id="recommendation" class="text-slate-300">
+            <p id="recommendation" class="text-slate-300 leading-relaxed">
                 Your recommendation will appear here.
             </p>
 
         </div>
 
-        <!-- Analyze Again Button -->
-        <div class="text-center">
+        <!-- What To Do Next -->
+        <div class="bg-slate-900 border border-slate-700 rounded-xl p-6 mb-8">
+
+            <h2 class="text-xl font-bold mb-4">
+                What Should You Do Next?
+            </h2>
+
+            <ul class="space-y-3 text-slate-300">
+                <li class="flex gap-3">
+                    <span class="text-blue-400">01.</span>
+                    Check whether the sender or website is genuine.
+                </li>
+
+                <li class="flex gap-3">
+                    <span class="text-blue-400">02.</span>
+                    Avoid sharing passwords, OTPs, or banking details.
+                </li>
+
+                <li class="flex gap-3">
+                    <span class="text-blue-400">03.</span>
+                    Verify important information through official sources.
+                </li>
+            </ul>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+
             <a href="analyze.html"
-                class="inline-block bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold">
+               class="bg-blue-600 hover:bg-blue-700 text-center px-8 py-3 rounded-lg font-semibold transition">
                 Analyze Another
             </a>
+
+            <a href="index.html"
+               class="border border-slate-600 hover:bg-slate-800 text-center px-8 py-3 rounded-lg font-semibold transition">
+                Back to Home
+            </a>
+
         </div>
 
         <!-- Disclaimer -->
-        <p class="text-sm text-slate-500 text-center mt-8">
-            ProofCheck provides educational warning indicators.
+        <p class="text-sm text-slate-500 text-center mt-10 leading-relaxed">
+            ProofCheck provides educational warning indicators based on predefined rules.
             It cannot guarantee whether content is safe or fraudulent.
         </p>
 
