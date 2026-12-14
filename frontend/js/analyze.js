@@ -6,6 +6,9 @@ const analyzeButton = document.getElementById("analyzeButton");
 const clearButton = document.getElementById("clearButton");
 const charCount = document.getElementById("charCount");
 
+// Backend API address
+const API_URL = "http://localhost:5000/api/analyze";
+
 // Change placeholder when analysis type changes
 analysisType.addEventListener("change", function () {
     if (analysisType.value === "url") {
@@ -27,8 +30,8 @@ clearButton.addEventListener("click", function () {
     userInput.focus();
 });
 
-// Analyze content
-analyzeButton.addEventListener("click", function () {
+// Analyze content using the backend API
+analyzeButton.addEventListener("click", async function () {
 
     const value = userInput.value.trim();
 
@@ -42,6 +45,7 @@ analyzeButton.addEventListener("click", function () {
     // Check maximum length
     if (value.length > 2000) {
         alert("Your input cannot exceed 2000 characters.");
+        userInput.focus();
         return;
     }
 
@@ -64,15 +68,49 @@ analyzeButton.addEventListener("click", function () {
         }
     }
 
-    // Save input for the Results page
+    // Prevent repeated clicks while analyzing
+    analyzeButton.disabled = true;
+    analyzeButton.textContent = "Analyzing...";
+
     try {
+
+        // Send input to backend
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                type: analysisType.value,
+                content: value
+            })
+        });
+
+        const result = await response.json();
+
+        // Handle backend errors
+        if (!response.ok) {
+            throw new Error(result.error || "Analysis failed. Please try again.");
+        }
+
+        // Save submitted content and actual backend results
         sessionStorage.setItem("proofcheckInput", value);
         sessionStorage.setItem("proofcheckType", analysisType.value);
+        sessionStorage.setItem("proofcheckResult", JSON.stringify(result));
 
+        // Open Results page
         window.location.href = "results.html";
 
-    } catch {
-        alert("Something went wrong while saving your input. Please try again.");
+    } catch (error) {
+
+        alert(error.message || "Unable to connect to the backend. Please check whether the server is running.");
+
+    } finally {
+
+        // Restore button
+        analyzeButton.disabled = false;
+        analyzeButton.textContent = "Analyze Content";
+
     }
 
 });
