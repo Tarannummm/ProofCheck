@@ -1,12 +1,13 @@
 const express = require("express");
 const router = express.Router();
 
-// Import Member 2's analysis function
+// Import Member 2's analysis function and our MongoDB Analysis model
 const { analyzeContent } = require("../analysis/analyzer");
+const Analysis = require("../models/Analysis");
 
 // POST /api/analyze
-// Receives { type, content }, validates it, runs the analysis engine, and returns JSON
-router.post("/analyze", (req, res) => {
+// Receives { type, content }, validates it, runs the analysis engine, saves to MongoDB, and returns JSON
+router.post("/analyze", async (req, res) => {
   try {
     const { type, content } = req.body || {};
 
@@ -32,7 +33,22 @@ router.post("/analyze", (req, res) => {
       return res.status(400).json(result);
     }
 
-    // 5. Return the agreed JSON response format
+    // 5. Save the analysis result to MongoDB
+    try {
+      await Analysis.create({
+        type,
+        content: content.trim(),
+        score: result.score,
+        riskLevel: result.riskLevel,
+        warnings: result.warnings,
+        recommendation: result.recommendation,
+      });
+    } catch (dbError) {
+      // Log the database error, but still return the analysis result to the user
+      console.error("Failed to save analysis to MongoDB:", dbError.message);
+    }
+
+    // 6. Return the exact agreed JSON response format
     return res.status(200).json(result);
   } catch (error) {
     console.error("Error in POST /api/analyze:", error);

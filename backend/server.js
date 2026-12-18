@@ -4,8 +4,10 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 
-// Import routes
+// Import database connection and routes
+const connectDatabase = require("./config/database");
 const analysisRoutes = require("./routes/analysisRoutes");
+const historyRoutes = require("./routes/historyRoutes");
 
 // Create the Express application
 const app = express();
@@ -34,8 +36,15 @@ app.get("/api/health", (req, res) => {
 
 // API routes
 app.use("/api", analysisRoutes);
+app.use("/api", historyRoutes);
 
-// Start the server
-app.listen(PORT, () => {
-  console.log(`ProofCheck server is running on http://localhost:${PORT}`);
-});
+// Connect to MongoDB first, then start the server
+async function startServer() {
+  await connectDatabase();
+
+  app.listen(PORT, () => {
+    console.log(`ProofCheck server is running on http://localhost:${PORT}`);
+  });
+}
+
+startServer();
