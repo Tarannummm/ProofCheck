@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sample Cases | ProofCheck</title>
+
+    <meta name="description"
+          content="Learn to recognize suspicious messages through sample investigation cases.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/cases.js" defer></script>
+</head>
+
+<body class="bg-slate-950 text-white">
+
+    <!-- Navigation -->
+    <header class="border-b border-slate-800">
+        <nav class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+            <a href="index.html" class="text-2xl font-bold">
+                Proof<span class="text-blue-400">Check.</span>
+            </a>
+
+            <div class="flex items-center gap-5 text-sm md:text-base flex-wrap">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="analyze.html" class="nav-link">Analyze</a>
+            <a href="cases.html" class="text-blue-400 font-semibold">
+             Sample Cases
+            </a>
+            <a href="checklist.html" class="nav-link">
+             Checklist
+            </a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main class="max-w-7xl mx-auto px-6 py-16">
+
+        <!-- Page Heading -->
+        <section class="text-center mb-14">
+
+            <p class="text-blue-400 font-semibold mb-3">
+                LEARN THROUGH EXAMPLES
+            </p>
+
+            <h1 class="text-4xl md:text-5xl font-bold mb-5">
+                Sample Investigation Cases
+            </h1>
+
+            <p class="text-slate-400 max-w-2xl mx-auto">
+                Explore common online messages, identify warning signs,
+                and learn how to investigate suspicious digital content.
+            </p>
+
+        </section>
+
+
+        <!-- Information -->
+        <section class="bg-blue-500/10 border border-blue-500/30
+                        rounded-xl p-5 mb-12">
+
+            <h2 class="text-lg font-semibold text-blue-400 mb-2">
+                How to use these cases
+            </h2>
+
+            <p class="text-slate-300 text-sm leading-relaxed">
+                Read each sample message carefully. Think about whether
+                it contains suspicious indicators. Then click
+                "View Analysis" to understand the warning signs.
+                These examples are fictional and educational.
+            </p>
+
+        </section>
+
+
+        <!-- Sample Cases -->
+        <section>
+
+            <div class="flex justify-between items-center mb-7">
+
+                <h2 class="text-2xl font-bold">
+                    Investigation Examples
+                </h2>
+
+                <span class="text-sm text-slate-400">
+                    6 Sample Cases
+                </span>
+
+            </div>
+
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+
+                <!-- Case 1 -->
+                <article class="feature-card">
+
+                    <span class="text-red-400 text-sm font-semibold">
+                        Suspicious Indicators
+                    </span>
+
+                    <h3 class="text-xl font-bold my-3">
+                        01. Fake Prize Message
+                    </h3>
+
+                    <div class="bg-slate-950 rounded-lg p-4 mb-4">
+
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Congratulations! You have won a
+                            $5,000 cash prize. Claim your reward
+                            immediately by clicking this link:
+                            https://prize-claim.example/
+                        </p>
+
+                    </div>
+
+                    <button
+                      type="button"
+                      class="case-button w-full bg-blue-600 hover:bg-blue-700
+                      py-3 rounded-lg font-semibold"
+                      data-target="case1"
+                      aria-expanded="false"
+                      aria-controls="case1">
+
+                      View Analysis
+                    </button>
+
+                    <div id="case1" class="case-analysis hidden mt-4">
+
+                        <h4 class="text-red-400 font-semibold mb-2">
+                            Warning Signs
+                        </h4>
+
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li>• Unrealistic prize promise.</li>
+                            <li>• Unexpected reward notification.</li>
+                            <li>• Pressure to claim immediately.</li>
+                            <li>• Unverified claim link.</li>
+                        </ul>
+
+                        <p class="text-sm text-slate-400 mt-4">
+                            <strong>Lesson:</strong>
+                            Unexpected prize messages should be
+                            verified through official sources.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Case 2 -->
+                <article class="feature-card">
+
+                    <span class="text-red-400 text-sm font-semibold">
+                        Suspicious Indicators
+                    </span>
+
+                    <h3 class="text-xl font-bold my-3">
+                        02. Bank Verification Message
+                    </h3>
+
+                    <div class="bg-slate-950 rounded-lg p-4 mb-4">
+
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Your bank account will be suspended
+                            today! Verify your account immediately
+                            at https://bank-verify.example/login
+                            to avoid losing access.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="case-button w-full bg-blue-600 hover:bg-blue-700
+                               py-3 rounded-lg font-semibold"
+                        data-target="case2"
+                         aria-expanded="false"
+                         aria-controls="case2">
+
+                        View Analysis
+
+                    </button>
+
+                    <div id="case2" class="case-analysis hidden mt-4">
+
+                        <h4 class="text-red-400 font-semibold mb-2">
+                            Warning Signs
+                        </h4>
+
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li>• Threat of account suspension.</li>
+                            <li>• Urgent verification request.</li>
+                            <li>• Unverified website link.</li>
+                            <li>• Possible credential harvesting.</li>
+                        </ul>
+
+                        <p class="text-sm text-slate-400 mt-4">
+                            <strong>Lesson:</strong>
+                            Never enter banking credentials through
+                            links in unexpected messages.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Case 3 -->
+                <article class="feature-card">
+
+                    <span class="text-red-400 text-sm font-semibold">
+                        Suspicious Indicators
+                    </span>
+
+                    <h3 class="text-xl font-bold my-3">
+                        03. Fake Job Offer
+                    </h3>
+
+                    <div class="bg-slate-950 rounded-lg p-4 mb-4">
+
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            You are selected for a remote job!
+                            Earn $500 daily without any experience.
+                            Pay a small registration fee today
+                            to confirm your position.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="case-button w-full bg-blue-600 hover:bg-blue-700
+                               py-3 rounded-lg font-semibold"
+                        data-target="case3"
+                        aria-expanded="false"
+                        aria-controls="case3">
+
+                        View Analysis
+
+                    </button>
+
+                    <div id="case3" class="case-analysis hidden mt-4">
+
+                        <h4 class="text-red-400 font-semibold mb-2">
+                            Warning Signs
+                        </h4>
+
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li>• Unrealistic daily income promise.</li>
+                            <li>• No experience required.</li>
+                            <li>• Upfront registration fee.</li>
+                            <li>• Missing employer verification.</li>
+                        </ul>
+
+                        <p class="text-sm text-slate-400 mt-4">
+                            <strong>Lesson:</strong>
+                            Research the employer and never pay
+                            unexpected fees to secure a job.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Case 4 -->
+                <article class="feature-card">
+
+                    <span class="text-red-400 text-sm font-semibold">
+                        Suspicious Indicators
+                    </span>
+
+                    <h3 class="text-xl font-bold my-3">
+                        04. Delivery Notification
+                    </h3>
+
+                    <div class="bg-slate-950 rounded-lg p-4 mb-4">
+
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Your parcel delivery has failed.
+                            Pay a small redelivery fee immediately
+                            using this link:
+                            https://delivery-fee.example/pay
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="case-button w-full bg-blue-600 hover:bg-blue-700
+                               py-3 rounded-lg font-semibold"
+                        data-target="case4"
+                        aria-expanded="false"
+                        aria-controls="case4">
+
+                        View Analysis
+
+                    </button>
+
+                    <div id="case4" class="case-analysis hidden mt-4">
+
+                        <h4 class="text-red-400 font-semibold mb-2">
+                            Warning Signs
+                        </h4>
+
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li>• Unexpected delivery notification.</li>
+                            <li>• Request for additional payment.</li>
+                            <li>• Unverified payment link.</li>
+                            <li>• Pressure to act immediately.</li>
+                        </ul>
+
+                        <p class="text-sm text-slate-400 mt-4">
+                            <strong>Lesson:</strong>
+                            Check delivery status through the
+                            courier's official website or app.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Case 5 -->
+                <article class="feature-card">
+
+                    <span class="text-green-400 text-sm font-semibold">
+                        No Obvious Warning Signs
+                    </span>
+
+                    <h3 class="text-xl font-bold my-3">
+                        05. University Announcement
+                    </h3>
+
+                    <div class="bg-slate-950 rounded-lg p-4 mb-4">
+
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Dear Students, the midterm examination
+                            schedule is now available on the
+                            university's official notice board.
+                            Please check the published timetable.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="case-button w-full bg-blue-600 hover:bg-blue-700
+                               py-3 rounded-lg font-semibold"
+                        data-target="case5"
+                        aria-expanded="false"
+                        aria-controls="case5">
+
+                        View Analysis
+
+                    </button>
+
+                    <div id="case5" class="case-analysis hidden mt-4">
+
+                        <h4 class="text-green-400 font-semibold mb-2">
+                            Observations
+                        </h4>
+
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li>• No unrealistic promises.</li>
+                            <li>• No urgent payment request.</li>
+                            <li>• Directs students to an official notice board.</li>
+                        </ul>
+
+                        <p class="text-sm text-slate-400 mt-4">
+                            <strong>Lesson:</strong>
+                            This example contains fewer obvious
+                            warning signs. Still, verify the
+                            announcement through official channels.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Case 6 -->
+                <article class="feature-card">
+
+                    <span class="text-green-400 text-sm font-semibold">
+                        No Obvious Warning Signs
+                    </span>
+
+                    <h3 class="text-xl font-bold my-3">
+                        06. Appointment Reminder
+                    </h3>
+
+                    <div class="bg-slate-950 rounded-lg p-4 mb-4">
+
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Reminder: Your scheduled appointment
+                            is tomorrow at 10:00 AM.
+                            Please contact the clinic through
+                            its known official phone number
+                            if you need to reschedule.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="case-button w-full bg-blue-600 hover:bg-blue-700
+                               py-3 rounded-lg font-semibold"
+                        data-target="case6"
+                        aria-expanded="false"
+                        aria-controls="case6">
+
+                        View Analysis
+
+                    </button>
+
+                    <div id="case6" class="case-analysis hidden mt-4">
+
+                        <h4 class="text-green-400 font-semibold mb-2">
+                            Observations
+                        </h4>
+
+                        <ul class="text-sm text-slate-300 space-y-2">
+                            <li>• Provides appointment information.</li>
+                            <li>• No request for payment.</li>
+                            <li>• No suspicious external link.</li>
+                        </ul>
+
+                        <p class="text-sm text-slate-400 mt-4">
+                            <strong>Lesson:</strong>
+                            Familiar appointment reminders may be
+                            routine, but verify unexpected messages
+                            with the service provider.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- Call to Action -->
+        <section class="text-center mt-20 bg-slate-900
+                        border border-slate-800 rounded-2xl p-10">
+
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">
+                Want to Investigate Your Own Message?
+            </h2>
+
+            <p class="text-slate-400 mb-7">
+                Use ProofCheck to examine suspicious messages
+                and website URLs.
+            </p>
+
+            <a href="analyze.html"
+               class="inline-block bg-blue-600 hover:bg-blue-700
+                      px-8 py-3 rounded-lg font-semibold">
+
+                Start Analysis →
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 px-6 py-8 mt-16">
+
+        <div class="max-w-7xl mx-auto text-center">
+
+            <p class="text-slate-400">
+                © 2026 ProofCheck. Digital Media Verification Lab.
+            </p>
+
+            <p class="text-slate-500 text-sm mt-2">
+                Think critically. Verify responsibly.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
