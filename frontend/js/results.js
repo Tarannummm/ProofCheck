@@ -1,117 +1,107 @@
 
+// Get submitted content and backend results
 const input = sessionStorage.getItem("proofcheckInput");
 const type = sessionStorage.getItem("proofcheckType");
+const savedResult = sessionStorage.getItem("proofcheckResult");
 
+// Get HTML elements
 const scoreDisplay = document.getElementById("riskScore");
 const levelDisplay = document.getElementById("riskLevel");
 const warningList = document.getElementById("warningList");
+const safeList = document.getElementById("safeList");
 const recommendation = document.getElementById("recommendation");
 const submittedContent = document.getElementById("submittedContent");
 const riskBar = document.getElementById("riskBar");
 const analysisType = document.getElementById("analysisType");
 
-// Show submitted content and analysis type
+// Display submitted content
 submittedContent.textContent = input || "No content submitted.";
 
-analysisType.textContent = type === "url" ? "Website URL" : "Text Message";
+analysisType.textContent =
+    type === "url" ? "Website URL" : "Text Message";
 
-let score = 0;
-let warnings = [];
+// Handle missing input or results
+if (!input || !savedResult || (type !== "text" && type !== "url")) {
 
-function addWarning(points, message) {
-    score += points;
-    warnings.push(message);
-}
+    scoreDisplay.textContent = "N/A";
+    levelDisplay.textContent = "No analysis found";
 
-// Check suspicious content
-if (input) {
-    const text = input.toLowerCase();
+    warningList.textContent =
+        "Please return to the Analyze page and submit content.";
 
-    if (type === "text") {
+    recommendation.textContent =
+        "Submit a message or URL to begin.";
 
-        if (/urgent|immediately|act now|limited time/.test(text)) {
-            addWarning(20, "Urgent or pressuring language detected.");
-        }
-
-        if (/password|otp|pin|verify your account/.test(text)) {
-            addWarning(25, "The message mentions sensitive account information.");
-        }
-
-        if (/winner|prize|lottery|free gift/.test(text)) {
-            addWarning(20, "Unrealistic prize or reward language detected.");
-        }
-
-        if (/send money|bank transfer|processing fee/.test(text)) {
-            addWarning(20, "The message requests money or payment.");
-        }
-
-        if (/https?:\/\/|www\./.test(text)) {
-            addWarning(15, "The message contains a website link.");
-        }
-
-    } else {
-
-        const url = new URL(input);
-
-        if (url.protocol === "http:") {
-            addWarning(20, "The URL does not use HTTPS.");
-        }
-
-        if (/^\d{1,3}(\.\d{1,3}){3}$/.test(url.hostname)) {
-            addWarning(25, "The URL uses an IP address instead of a domain name.");
-        }
-
-        if (/login|verify|account|reward|claim|free-gift/.test(url.href.toLowerCase())) {
-            addWarning(20, "The URL contains words commonly used in suspicious links.");
-        }
-
-        if (url.href.length > 100) {
-            addWarning(10, "The URL is unusually long.");
-        }
+    if (safeList) {
+        safeList.textContent = "No analysis was performed.";
     }
 
-    score = Math.min(score, 100);
+    riskBar.style.width = "0%";
 
 } else {
-    scoreDisplay.textContent = "N/A";
-    levelDisplay.textContent = "No input found";
-    warningList.textContent = "Please return to the Analyze page and submit content.";
-    recommendation.textContent = "Submit a message or URL to begin.";
-}
 
-// Display results
-if (input) {
-    scoreDisplay.textContent = score + "/100";
+    // Read actual backend results
+    const result = JSON.parse(savedResult);
 
-    // Update risk bar
-    riskBar.style.width = score + "%";
+    // Display actual risk score
+    scoreDisplay.textContent = result.score + "/100";
+    riskBar.style.width = result.score + "%";
 
-    if (score >= 60) {
-        levelDisplay.textContent = "High Risk";
-        levelDisplay.className = "text-xl font-semibold mt-4 text-red-400";
-        riskBar.className = "bg-red-500 h-3 rounded-full";
+    // Display actual risk level
+    levelDisplay.textContent = result.riskLevel + " Risk";
 
-        recommendation.textContent =
-            "Be very careful. Do not click suspicious links or share personal information.";
+    // Set risk level colors
+    if (result.riskLevel === "High") {
 
-    } else if (score >= 30) {
-        levelDisplay.textContent = "Medium Risk";
-        levelDisplay.className = "text-xl font-semibold mt-4 text-yellow-400";
-        riskBar.className = "bg-yellow-500 h-3 rounded-full";
+        levelDisplay.className =
+            "text-xl font-semibold mt-4 text-red-400";
 
-        recommendation.textContent =
-            "Check the source carefully before taking any action.";
+        riskBar.className =
+            "bg-red-500 h-3 rounded-full transition-all duration-500";
+
+    } else if (result.riskLevel === "Medium") {
+
+        levelDisplay.className =
+            "text-xl font-semibold mt-4 text-yellow-400";
+
+        riskBar.className =
+            "bg-yellow-500 h-3 rounded-full transition-all duration-500";
 
     } else {
-        levelDisplay.textContent = "Low Risk";
-        levelDisplay.className = "text-xl font-semibold mt-4 text-green-400";
-        riskBar.className = "bg-green-500 h-3 rounded-full";
 
-        recommendation.textContent =
-            "Few common warning signs were detected. Still verify the source independently.";
+        levelDisplay.className =
+            "text-xl font-semibold mt-4 text-green-400";
+
+        riskBar.className =
+            "bg-green-500 h-3 rounded-full transition-all duration-500";
     }
 
-    warningList.innerHTML = warnings.length
-        ? warnings.map(warning => `<p class="mb-3">⚠️ ${warning}</p>`).join("")
-        : "No common warning signs detected.";
+    // Display actual warnings from the backend
+    warningList.innerHTML = "";
+
+    if (result.warnings && result.warnings.length > 0) {
+
+        result.warnings.forEach(function (warning) {
+
+            const paragraph = document.createElement("p");
+            paragraph.className = "mb-3";
+            paragraph.textContent = "⚠️ " + warning;
+
+            warningList.appendChild(paragraph);
+        });
+
+    } else {
+
+        warningList.textContent =
+            "No selected warning signs detected.";
+    }
+
+    // Display actual backend recommendation
+    recommendation.textContent = result.recommendation;
+
+    // Explain the limitation of the analysis
+    if (safeList) {
+        safeList.textContent =
+            "Only selected warning signs are checked. No detected warning signs does not guarantee that the content is safe.";
+    }
 }
