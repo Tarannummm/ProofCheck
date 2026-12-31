@@ -1,12 +1,12 @@
+
 const express = require("express");
 const router = express.Router();
 
-// Import Member 2's analysis function and our MongoDB Analysis model
-const { analyzeContent } = require("../analysis/analyzer");
+// Import the hybrid AI analysis engine and MongoDB model
+const { analyzeHybrid } = require("../analysis/hybridAnalyzer");
 const Analysis = require("../models/Analysis");
 
 // POST /api/analyze
-// Receives { type, content }, validates it, runs the analysis engine, saves to MongoDB, and returns JSON
 router.post("/analyze", async (req, res) => {
   try {
     const { type, content } = req.body || {};
@@ -25,15 +25,14 @@ router.post("/analyze", async (req, res) => {
       });
     }
 
-    // 3. Run Member 2's analysis engine
-    const result = analyzeContent(type, content);
+    // 3. Run the hybrid AI analyzer
+    const result = await analyzeHybrid(type, content.trim());
 
-    // 4. Handle validation errors returned by the analyzer (for example, an invalid URL)
     if (result.error) {
       return res.status(400).json(result);
     }
 
-    // 5. Save the analysis result to MongoDB
+    // 4. Save the complete analysis to MongoDB
     try {
       await Analysis.create({
         type,
@@ -42,16 +41,26 @@ router.post("/analyze", async (req, res) => {
         riskLevel: result.riskLevel,
         warnings: result.warnings,
         recommendation: result.recommendation,
+
+        // AI analysis results
+        category: result.category,
+        aiRiskLevel: result.aiRiskLevel,
+        aiExplanation: result.aiExplanation,
+        aiAvailable: result.aiAvailable,
       });
     } catch (dbError) {
-      // Log the database error, but still return the analysis result to the user
-      console.error("Failed to save analysis to MongoDB:", dbError.message);
+      console.error(
+        "Failed to save analysis to MongoDB:",
+        dbError.message
+      );
     }
 
-    // 6. Return the exact agreed JSON response format
+    // 5. Return analysis results to the frontend
     return res.status(200).json(result);
+
   } catch (error) {
     console.error("Error in POST /api/analyze:", error);
+
     return res.status(500).json({
       error: "Internal server error while analyzing content.",
     });
