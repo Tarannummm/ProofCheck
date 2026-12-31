@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProofCheck | Extension Popup</title>
+  <link rel="stylesheet" href="styles/popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <!-- Brand Header -->
+    <header class="popup-header">
+      <div class="brand-group">
+        <span class="brand-title">Proof<span class="brand-accent">Check.</span></span>
+        <span class="brand-subtitle">AI Verification Lab</span>
+      </div>
+      <div class="header-actions">
+        <button id="historyLinkButton" type="button" class="btn-ghost" title="Open Analysis History">
+          History ↗
+        </button>
+      </div>
+    </header>
+
+    <main class="popup-main">
+      <!-- Input Form Section -->
+      <section class="card form-card" aria-label="Analyze suspicious content">
+        <div class="form-row">
+          <div class="type-toggle" role="tablist" aria-label="Analysis type">
+            <button id="typeTextBtn" type="button" class="type-btn is-active" data-type="text" role="tab" aria-selected="true">
+              Message Text
+            </button>
+            <button id="typeUrlBtn" type="button" class="type-btn" data-type="url" role="tab" aria-selected="false">
+              Website URL
+            </button>
+          </div>
+          <button id="refreshSelectionBtn" type="button" class="btn-link" title="Read highlighted text from active webpage">
+            ↻ Get Selected
+          </button>
+        </div>
+
+        <p id="selectionHint" class="selection-hint hidden"></p>
+
+        <label for="contentInput" class="sr-only">Suspicious message or URL</label>
+        <textarea
+          id="contentInput"
+          class="content-textarea"
+          rows="4"
+          maxlength="2000"
+          placeholder="Select text on any webpage or paste a suspicious message here..."
+        ></textarea>
+
+        <div class="form-footer">
+          <span class="char-counter"><span id="charCount">0</span> / 2000</span>
+          <div class="button-group">
+            <button id="clearBtn" type="button" class="btn-secondary">Clear</button>
+            <button id="analyzeBtn" type="button" class="btn-primary">Analyze</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Error Banner -->
+      <div id="errorBanner" class="status-banner error-banner hidden" role="alert">
+        <span class="status-icon" aria-hidden="true">!</span>
+        <p id="errorText" class="status-text"></p>
+      </div>
+
+      <!-- Loading State -->
+      <section id="loadingSection" class="card state-card hidden" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="state-title">Analyzing content…</p>
+        <p class="state-subtitle">Running rule-based checks and AI contextual analysis.</p>
+      </section>
+
+      <!-- Empty State -->
+      <section id="emptySection" class="card state-card">
+        <p class="state-title">Ready to verify</p>
+        <p class="state-subtitle">
+          Highlight suspicious text on a webpage or paste a message/URL above, then click
+          <strong>Analyze</strong>.
+        </p>
+      </section>
+
+      <!-- Analysis Result Section -->
+      <section id="resultSection" class="result-stack hidden" aria-live="polite">
+        <!-- Risk Summary Card -->
+        <div class="card risk-card">
+          <div class="risk-header">
+            <div>
+              <p class="section-eyebrow">RISK ASSESSMENT</p>
+              <div class="risk-score-row">
+                <span id="riskScoreValue" class="risk-score">0</span>
+                <span class="risk-score-max">/100</span>
+              </div>
+            </div>
+            <span id="riskBadge" class="risk-badge risk-low">Low Risk</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="riskBarFill" class="progress-fill risk-fill-low" style="width: 0%"></div>
+          </div>
+
+          <!-- Detected Categories -->
+          <div class="category-row">
+            <span class="meta-label">Category:</span>
+            <div id="categoryList" class="category-pills"></div>
+          </div>
+        </div>
+
+        <!-- AI-Powered Contextual Explanation Card -->
+        <div id="aiCard" class="card ai-card">
+          <div class="card-heading-row">
+            <h2 class="card-heading">AI Explanation</h2>
+            <span id="aiBadge" class="source-badge badge-ai">AI-Generated</span>
+          </div>
+          <p id="aiRiskMeta" class="ai-meta hidden"></p>
+          <p id="aiExplanationText" class="body-text"></p>
+          <p id="aiDisclaimer" class="micro-note hidden">
+            AI explanations are probabilistic guidance and do not prove that a message is fraudulent or safe.
+          </p>
+        </div>
+
+        <!-- Rule-Based Warning Signs Card -->
+        <div class="card warnings-card">
+          <div class="card-heading-row">
+            <h2 class="card-heading">Detected Warning Signs</h2>
+            <span class="source-badge badge-rule">Rule-Based</span>
+          </div>
+          <ul id="warningsList" class="warnings-list"></ul>
+        </div>
+
+        <!-- Safety Recommendation Card -->
+        <div class="card recommendation-card">
+          <h2 class="card-heading">Safety Recommendation</h2>
+          <p id="recommendationText" class="body-text"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="popup-footer">
+      Educational verification tool — always confirm sensitive requests via official channels.
+    </footer>
+  </div>
+
+  <!-- Local MV3-safe scripts (no external CDN scripts) -->
+  <script src="services/apiService.js"></script>
+  <script src="utils/formatAnalysis.js"></script>
+  <script src="js/popup.js"></script>
+</body>
+</html>

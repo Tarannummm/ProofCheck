@@ -19,9 +19,14 @@
     Proof<span class="text-blue-400">Check.</span>
 </a>
 
-            <a href="analyze.html" class="text-slate-300 hover:text-blue-400">
-                Analyze Again →
-            </a>
+            <div class="flex items-center gap-6">
+                <a href="history.html" class="text-slate-300 hover:text-blue-400">
+                    History
+                </a>
+                <a href="analyze.html" class="text-slate-300 hover:text-blue-400">
+                    Analyze Again →
+                </a>
+            </div>
         </div>
     </nav>
 
@@ -84,14 +89,53 @@
             <p class="text-xs text-slate-500 mt-3">
                 Higher scores indicate more warning signs.
             </p>
+
+            <!-- Detected Categories -->
+            <div class="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-center gap-2">
+                <span class="text-sm text-slate-400 font-semibold">Category:</span>
+                <div id="categoryList" class="flex flex-wrap justify-center gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-400">
+                        Not available
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI-Powered Contextual Explanation -->
+        <div class="bg-purple-950/20 border border-purple-800/50 rounded-xl p-6 mb-6">
+            <div class="flex items-center justify-between gap-3 mb-4 flex-wrap">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">✨</span>
+                    <h2 class="text-xl font-bold">AI Explanation</h2>
+                </div>
+                <span id="aiBadge"
+                      class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-400">
+                    Checking...
+                </span>
+            </div>
+
+            <p id="aiRiskMeta" class="hidden text-sm text-purple-300 font-medium mb-2"></p>
+
+            <p id="aiExplanation" class="text-slate-300 leading-relaxed">
+                AI explanation will appear here when available.
+            </p>
+
+            <p id="aiDisclaimer" class="hidden text-xs text-slate-500 mt-3">
+                AI explanations are probabilistic guidance and do not prove whether a message is fraudulent or safe.
+            </p>
         </div>
 
         <!-- Detected Warning Signs -->
         <div class="bg-slate-900 border border-red-900/50 rounded-xl p-6 mb-6">
 
-            <div class="flex items-center gap-3 mb-4">
-                <span class="text-2xl">⚠️</span>
-                <h2 class="text-xl font-bold">Detected Warning Signs</h2>
+            <div class="flex items-center justify-between gap-3 mb-4 flex-wrap">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">⚠️</span>
+                    <h2 class="text-xl font-bold">Detected Warning Signs</h2>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300">
+                    Rule-Based
+                </span>
             </div>
 
             <div id="warningList" class="text-slate-300 space-y-3">
@@ -161,6 +205,11 @@
                 Analyze Another
             </a>
 
+            <a href="history.html"
+               class="border border-blue-500/50 hover:bg-blue-950/50 text-center px-8 py-3 rounded-lg font-semibold transition">
+                View History
+            </a>
+
             <a href="index.html"
                class="border border-slate-600 hover:bg-slate-800 text-center px-8 py-3 rounded-lg font-semibold transition">
                 Back to Home
@@ -176,6 +225,7 @@
 
     </main>
 
+    <script src="js/formatAnalysis.js"></script>
     <script src="js/results.js"></script>
 
 </body>

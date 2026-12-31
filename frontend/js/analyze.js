@@ -1,13 +1,9 @@
-
 // Select HTML elements
 const analysisType = document.getElementById("analysisType");
 const userInput = document.getElementById("userInput");
 const analyzeButton = document.getElementById("analyzeButton");
 const clearButton = document.getElementById("clearButton");
 const charCount = document.getElementById("charCount");
-
-// Backend API address
-const API_URL = "http://localhost:5000/api/analyze";
 
 // Change placeholder when analysis type changes
 analysisType.addEventListener("change", function () {
@@ -30,9 +26,8 @@ clearButton.addEventListener("click", function () {
     userInput.focus();
 });
 
-// Analyze content using the backend API
+// Analyze content using the centralized ProofCheck API service
 analyzeButton.addEventListener("click", async function () {
-
     const value = userInput.value.trim();
 
     // Check empty input
@@ -60,7 +55,6 @@ analyzeButton.addEventListener("click", async function () {
             ) {
                 throw new Error("Invalid website URL");
             }
-
         } catch {
             alert("Please enter a valid website URL starting with http:// or https://");
             userInput.focus();
@@ -73,25 +67,10 @@ analyzeButton.addEventListener("click", async function () {
     analyzeButton.textContent = "Analyzing...";
 
     try {
-
-        // Send input to backend
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                type: analysisType.value,
-                content: value
-            })
-        });
-
-        const result = await response.json();
-
-        // Handle backend errors
-        if (!response.ok) {
-            throw new Error(result.error || "Analysis failed. Please try again.");
-        }
+        const result = await window.ProofCheckApi.analyzeContent(
+            analysisType.value,
+            value
+        );
 
         // Save submitted content and actual backend results
         sessionStorage.setItem("proofcheckInput", value);
@@ -100,17 +79,14 @@ analyzeButton.addEventListener("click", async function () {
 
         // Open Results page
         window.location.href = "results.html";
-
     } catch (error) {
-
-        alert(error.message || "Unable to connect to the backend. Please check whether the server is running.");
-
+        alert(
+            error.message ||
+                "Unable to connect to the backend. Please check whether the server is running."
+        );
     } finally {
-
         // Restore button
         analyzeButton.disabled = false;
-        analyzeButton.textContent = "Analyze Content";
-
+        analyzeButton.textContent = "Analyze Now";
     }
-
 });
