@@ -36,7 +36,35 @@ Return JSON with these exact fields:
       },
     });
 
-    return JSON.parse(response.text);
+    const result = JSON.parse(response.text);
+
+    const validCategories = [
+      "Phishing",
+      "Scam",
+      "Impersonation",
+      "Legitimate",
+    ];
+
+    const validRiskLevels = ["Low", "Medium", "High"];
+
+    if (
+      !validCategories.includes(result.category) ||
+      !validRiskLevels.includes(result.riskLevel) ||
+      typeof result.explanation !== "string" ||
+      result.explanation.trim() === "" ||
+      typeof result.recommendation !== "string" ||
+      result.recommendation.trim() === ""
+    ) {
+      throw new Error("Gemini returned invalid or incomplete fields.");
+    }
+
+    return {
+      category: result.category,
+      riskLevel: result.riskLevel,
+      explanation: result.explanation.trim(),
+      recommendation: result.recommendation.trim(),
+    };
+
   } catch (error) {
     console.error("Gemini AI analysis failed:", error.message);
     return null;
