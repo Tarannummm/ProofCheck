@@ -1,15 +1,38 @@
-
 const { GoogleGenAI } = require("@google/genai");
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-});
+// Maximum time (in milliseconds) we wait for Gemini before using the rule-based result
+const AI_TIMEOUT_MS = 10000;
+
+// Create the Gemini client only if an API key exists.
+// Without a key we skip AI analysis instead of trying Google default credentials.
+const ai = process.env.GEMINI_API_KEY
+  ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+  : null;
+
+// Rejects if the promise does not finish within the given time
+function withTimeout(promise, ms) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error(`Gemini request timed out after ${ms / 1000} seconds.`));
+    }, ms);
+  });
+
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
 
 async function analyzeWithAI(type, content) {
+  // No API key: skip AI and let the hybrid analyzer use the rule-based result
+  if (!ai) {
+    console.warn("GEMINI_API_KEY is missing. Skipping AI analysis.");
+    return null;
+  }
+
   try {
-    const response = await ai.models.generateContent({
-      model: "gemini-3.5-flash-lite",
-      contents: `
+    const response = await withTimeout(
+      ai.models.generateContent({
+        model: "gemini-3.5-flash-lite",
+        contents: `
 You are a cybersecurity analysis assistant.
 
 Analyze the submitted content for possible phishing, scams,
@@ -31,10 +54,12 @@ Return JSON with these exact fields:
   "recommendation": "A practical safety recommendation"
 }
 `,
-      config: {
-        responseMimeType: "application/json",
-      },
-    });
+        config: {
+          responseMimeType: "application/json",
+        },
+      }),
+      AI_TIMEOUT_MS
+    );
 
     const result = JSON.parse(response.text);
 
